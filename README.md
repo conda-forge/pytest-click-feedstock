@@ -9,6 +9,8 @@ Package license: MIT
 
 Summary: Pytest plugin for Click
 
+Development: https://github.com/Stranger6667/pytest-click
+
 Current build status
 ====================
 
