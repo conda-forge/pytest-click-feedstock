@@ -1,0 +1,61 @@
+schema_version: 1
+
+context:
+  version: "2.0.0"
+
+package:
+  name: pytest-click
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/p/pytest-click/pytest_click-${{ version }}.tar.gz
+  sha256: 12e314617a3d88b416d48d5afb869da75992dc08bed948d6214fff921b26daf6
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - hatchling
+    - pip
+  run:
+    - python >=${{ python_min }}
+    - click >=6.0
+    - pytest >=7.0
+
+tests:
+  - python:
+      imports:
+        - pytest_click
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+  - files:
+      source:
+        - test/
+    script:
+      - pytest -v test/
+  - package_contents:
+      strict: true
+      site_packages:
+        - pytest_click
+      files:
+        - site-packages/pytest_click/**
+        - site-packages/pytest_click-${{ version }}.dist-info/**
+        # upstream test suite, staged by rattler-build for the test above
+        - etc/conda/test-files/pytest-click/**
+
+about:
+  homepage: https://github.com/Stranger6667/pytest-click
+  repository: https://github.com/Stranger6667/pytest-click
+  summary: Pytest plugin for Click
+  license: MIT
+  license_file: LICENSE
+
+extra:
+  recipe-maintainers:
+    - chrisburr
